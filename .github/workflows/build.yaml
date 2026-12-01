@@ -10,7 +10,7 @@ jobs:
     name: ${{ matrix.config.name }} | ${{ matrix.config.build_type }}
     runs-on: ${{ matrix.config.os }}
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         config:
         - name: Visual Studio 2022
@@ -142,4 +142,3 @@ jobs:
         rm: true
         token: ${{ secrets.GITHUB_TOKEN }}
         files: build/SurrealEngine-windows-prerelease.zip build/SurrealEngine-linux-prerelease.zip build/SurrealEngine-macos-prerelease.zip
-
